@@ -1,0 +1,101 @@
+{
+ "buildings_in_wards": 334563,
+ "with_reading": 323611,
+ "share_with_reading": 0.967,
+ "by_source": {
+  "osm": 0.979,
+  "google": 0.949,
+  "microsoft": 0.946
+ },
+ "sinking_limit_mm_yr": -3.0,
+ "buildings_on_sinking_ground": 22499,
+ "of_which_10m_or_taller": 3285,
+ "vertical_p5_p50_p95": [
+  -3.5,
+  0.5,
+  2.7
+ ],
+ "wards_most_sinking": [
+  {
+   "ward": 135,
+   "buildings": 589,
+   "with_reading": 571,
+   "share_with_reading": 0.97,
+   "median_vertical_mm_yr": -3.1,
+   "share_sinking": 0.531
+  },
+  {
+   "ward": 139,
+   "buildings": 3142,
+   "with_reading": 3116,
+   "share_with_reading": 0.99,
+   "median_vertical_mm_yr": -2.9,
+   "share_sinking": 0.487
+  },
+  {
+   "ward": 142,
+   "buildings": 11382,
+   "with_reading": 10814,
+   "share_with_reading": 0.95,
+   "median_vertical_mm_yr": -2.9,
+   "share_sinking": 0.474
+  },
+  {
+   "ward": 134,
+   "buildings": 597,
+   "with_reading": 590,
+   "share_with_reading": 0.99,
+   "median_vertical_mm_yr": -2.8,
+   "share_sinking": 0.48
+  },
+  {
+   "ward": 136,
+   "buildings": 1301,
+   "with_reading": 1205,
+   "share_with_reading": 0.93,
+   "median_vertical_mm_yr": -2.8,
+   "share_sinking": 0.403
+  },
+  {
+   "ward": 66,
+   "buildings": 4210,
+   "with_reading": 4146,
+   "share_with_reading": 0.98,
+   "median_vertical_mm_yr": -2.4,
+   "share_sinking": 0.217
+  },
+  {
+   "ward": 133,
+   "buildings": 1278,
+   "with_reading": 1263,
+   "share_with_reading": 0.99,
+   "median_vertical_mm_yr": -2.4,
+   "share_sinking": 0.316
+  },
+  {
+   "ward": 109,
+   "buildings": 9709,
+   "with_reading": 9439,
+   "share_with_reading": 0.97,
+   "median_vertical_mm_yr": -2.3,
+   "share_sinking": 0.417
+  },
+  {
+   "ward": 138,
+   "buildings": 1345,
+   "with_reading": 1343,
+   "share_with_reading": 1.0,
+   "median_vertical_mm_yr": -2.2,
+   "share_sinking": 0.179
+  },
+  {
+   "ward": 137,
+   "buildings": 599,
+   "with_reading": 570,
+   "share_with_reading": 0.95,
+   "median_vertical_mm_yr": -2.0,
+   "share_sinking": 0.189
+  }
+ ],
+ "note": "Rates are relative to the city median and describe the ground within about 40 m of a building, not the building alone. They are not a safety rating."
+}

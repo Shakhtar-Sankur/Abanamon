@@ -3,8 +3,9 @@
 **Is the ground under Kolkata sinking, and under which buildings?** *Abanamon* (অবনমন) is Bengali for
 subsidence. This project measures it from space, openly, building by building.
 
-Status: **phase 1 done (city-wide map, 2017–2026).** The ascending and descending stacks agree, and the first
-vertical-motion map is in `results/`. Phase 2 joins it to individual buildings.
+Status: **phases 1 and 2 done.** Phase 1: a city-wide vertical-motion map for 2017–2026, in which the
+ascending and descending stacks agree. Phase 2: that map joined to every building of Mohanagar, with a summary
+for each of the 144 wards (`results/`).
 
 ![Vertical ground motion in Kolkata, 2017-2026, relative to the city median](results/vertical_mm_yr.png)
 
@@ -70,6 +71,35 @@ An earlier one-year run (Dec 2025 – Nov 2026, ascending only) showed about −
 Belur–Liluah. **The ten-year data does not support that number.** Over ten years the Liluah patch sinks
 about 4 mm/yr faster than the median; most of the one-year signal was seasonal or short-term motion and noise.
 
+## Phase 2: buildings and wards
+
+![Median ground motion under the buildings of each Kolkata ward, 2017-2026](results/wards_vertical.png)
+
+`abanamon/buildings.py` takes each building outline in [Mohanagar](https://github.com/Shakhtar-Sankur/Mohanagar)
+and averages the vertical rate of the 40 m pixels it overlaps, weighted by overlap and using only pixels
+reliable in both directions. A building gets a reading when at least half of its outline lies on reliable pixels.
+
+| | |
+|---|---|
+| Buildings in the 144 wards inside the map window | **334,563** (about 6,000 in the far south lie outside it) |
+| Buildings with a reading | **323,611** (96.7%; mapped 97.9%, machine-traced about 95%) |
+| Vertical rate, 5th / 50th / 95th percentile | −3.5 / +0.5 / +2.7 mm/yr, relative to the city median |
+| Buildings on ground sinking faster than 3 mm/yr relative to the median | **22,499**, of which 3,285 are 10 m or taller |
+
+By ward, the old city along the river and most central wards move up to a few mm/yr less than the median.
+The wards whose buildings sink most are in the south-west along the river (wards 133–139, median −2.2 to
+−3.1 mm/yr), the far south (142, −2.9) and the east (66 and 109, −2.4 and −2.3). Every ward has a value; at least 75% of
+buildings have a reading in each.
+
+Files: `results/buildings_vertical.csv.gz` (one row per building: id, ward, source, height, position,
+vertical rate, share of the outline on reliable pixels, pixels used), `results/wards_vertical.csv`,
+`results/buildings_summary.json`.
+
+**What this is not.** A 40 m pixel is larger than most buildings, so neighbours share a value: the number
+is the motion of the ground under and around a building, not of the building itself. It is relative to the
+city median, and it is not a safety rating. Finding a single building that moves differently from its
+neighbours needs full-resolution processing (phase 3).
+
 ## Notes from the work so far
 
 * The first descending stack chosen (path 150, IW3) covers under 3% of the KMC area; it was replaced by path 48.
@@ -110,9 +140,13 @@ cd work/dsc048 && smallbaselineApp.py ../../config/dsc048.cfg --dostep load_data
 python abanamon/fix_bperp.py work/dsc048/inputs/ifgramStack.h5
 cd work/dsc048 && smallbaselineApp.py ../../config/dsc048.cfg --start modify_network && cd ../..
 python abanamon/decompose.py        # vertical and east-west, into results/
+python abanamon/buildings.py ../mohanagar   # per building and per ward (needs a Mohanagar checkout with model/)
 ```
 
 ## Data
 
 Contains modified Copernicus Sentinel data (2017–2026), processed by ESA. Interferograms by ASF HyP3.
-Licence: MIT.
+Buildings and wards from Mohanagar: map data © OpenStreetMap contributors, ODbL; machine-traced buildings from
+Google Open Buildings v3 (CC BY 4.0) and Microsoft Global ML Building Footprints (CDLA Permissive 2.0); ward
+boundaries DataMeet, CC BY-SA. `results/buildings_vertical.csv.gz` is a derived database of OpenStreetMap data
+and is shared under the ODbL. Code: MIT.
