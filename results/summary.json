@@ -1,0 +1,122 @@
+{
+ "period_ascending": "20170312-20261127",
+ "period_descending": "20170102-20261130",
+ "reliable_fraction": {
+  "ascending": 0.789,
+  "descending": 0.81,
+  "both": 0.774
+ },
+ "asc_dsc_correlation": {
+  "raw": 0.86,
+  "smoothed_9px": 0.94
+ },
+ "vertical_mm_yr_p5_p50_p95": [
+  -3.8,
+  -0.0,
+  2.5
+ ],
+ "east_west_mm_yr_p5_p50_p95": [
+  -1.2,
+  0.0,
+  1.2
+ ],
+ "note": "All rates are relative to the median of pixels reliable in both stacks. North-south motion is ignored.",
+ "sinking_patches": [
+  {
+   "lat": 22.483,
+   "lon": 88.418,
+   "area_km2": 5.37,
+   "vertical_mm_yr": -4.4
+  },
+  {
+   "lat": 22.539,
+   "lon": 88.275,
+   "area_km2": 1.93,
+   "vertical_mm_yr": -4.5
+  },
+  {
+   "lat": 22.456,
+   "lon": 88.347,
+   "area_km2": 1.59,
+   "vertical_mm_yr": -3.7
+  },
+  {
+   "lat": 22.61,
+   "lon": 88.278,
+   "area_km2": 1.37,
+   "vertical_mm_yr": -3.8
+  },
+  {
+   "lat": 22.458,
+   "lon": 88.32,
+   "area_km2": 1.08,
+   "vertical_mm_yr": -3.7
+  },
+  {
+   "lat": 22.6,
+   "lon": 88.448,
+   "area_km2": 0.86,
+   "vertical_mm_yr": -5.2
+  },
+  {
+   "lat": 22.454,
+   "lon": 88.285,
+   "area_km2": 0.74,
+   "vertical_mm_yr": -7.2
+  },
+  {
+   "lat": 22.454,
+   "lon": 88.308,
+   "area_km2": 0.65,
+   "vertical_mm_yr": -4.5
+  },
+  {
+   "lat": 22.53,
+   "lon": 88.4,
+   "area_km2": 0.63,
+   "vertical_mm_yr": -5.3
+  },
+  {
+   "lat": 22.5,
+   "lon": 88.411,
+   "area_km2": 0.56,
+   "vertical_mm_yr": -4.3
+  },
+  {
+   "lat": 22.592,
+   "lon": 88.333,
+   "area_km2": 0.54,
+   "vertical_mm_yr": -4.1
+  },
+  {
+   "lat": 22.639,
+   "lon": 88.303,
+   "area_km2": 0.47,
+   "vertical_mm_yr": -5.1
+  },
+  {
+   "lat": 22.648,
+   "lon": 88.431,
+   "area_km2": 0.44,
+   "vertical_mm_yr": -5.0
+  },
+  {
+   "lat": 22.63,
+   "lon": 88.4,
+   "area_km2": 0.41,
+   "vertical_mm_yr": -3.6
+  },
+  {
+   "lat": 22.546,
+   "lon": 88.288,
+   "area_km2": 0.37,
+   "vertical_mm_yr": -3.7
+  },
+  {
+   "lat": 22.557,
+   "lon": 88.416,
+   "area_km2": 0.36,
+   "vertical_mm_yr": -5.3
+  }
+ ]
+}

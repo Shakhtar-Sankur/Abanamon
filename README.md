@@ -3,8 +3,10 @@
 **Is the ground under Kolkata sinking, and under which buildings?** *Abanamon* (অবনমন) is Bengali for
 subsidence. This project measures it from space, openly, building by building.
 
-Status: **phase 1 in progress.** Nothing here is a result yet. A first-pass velocity map from one year of the
-ascending stack exists; it is not published until the ascending and descending stacks agree.
+Status: **phase 1 done (city-wide map, 2017–2026).** The ascending and descending stacks agree, and the first
+vertical-motion map is in `results/`. Phase 2 joins it to individual buildings.
+
+![Vertical ground motion in Kolkata, 2017-2026, relative to the city median](results/vertical_mm_yr.png)
 
 ## Why
 
@@ -34,6 +36,39 @@ building by joining it to the 340,581 buildings of [Mohanagar](https://github.co
    DEM-error correction, linear ramp removal).
 6. **Check**: the ascending and descending stacks must agree where both see the ground; the subsidence zones
    reported in the studies above should appear. If they do not, phase 1 says so.
+7. **Vertical and east-west** (`abanamon/decompose.py`): the two look directions are combined pixel by pixel
+   into vertical and east-west motion (`results/*.tif`, `results/summary.json`, `results/vertical_mm_yr.png`).
+
+## Phase 1 result (2017–2026)
+
+Ascending: 294 dates, 878 interferograms (667 kept after the coherence check). Descending: 266 dates,
+792 interferograms (769 kept). All rates are **relative to the median of the city**: motion the whole area
+shares is not visible here.
+
+* **The two directions agree.** Where both see the ground (77% of the window), the ascending and descending
+  rates correlate at 0.86 pixel by pixel and 0.94 after light smoothing. Independent orbits seeing the same
+  pattern is the main check that it is ground motion and not noise.
+* **The motion is almost all vertical.** East-west motion is within ±1.2 mm/yr for 90% of the area;
+  vertical motion is between −3.8 and +2.5 mm/yr.
+* **The pattern.** The old city along the river moves up to a few mm/yr less than the median. Sinking
+  patches lie on the Howrah side west of the Hooghly and on the southern and eastern fringes, in line with
+  the pattern the studies above describe. A point-by-point comparison with their numbers is still to do.
+
+The largest patches sinking faster than the city median (5x5 median filter, below −3 mm/yr; full list in
+`results/summary.json`; place names are approximate):
+
+| Centre | Area | Vertical, mm/yr | Approximate place |
+|---|---|---|---|
+| 22.483 N, 88.418 E | 5.4 km² | −4.4 | south-eastern fringe |
+| 22.539 N, 88.275 E | 1.9 km² | −4.5 | Howrah, west of the Hooghly |
+| 22.456 N, 88.347 E | 1.6 km² | −3.7 | south |
+| 22.610 N, 88.278 E | 1.4 km² | −3.8 | Liluah, Howrah |
+| 22.458 N, 88.320 E | 1.1 km² | −3.7 | south-west |
+| 22.600 N, 88.448 E | 0.9 km² | −5.2 | north-east, New Town side |
+
+An earlier one-year run (Dec 2025 – Nov 2026, ascending only) showed about −20 to −30 mm/yr near
+Belur–Liluah. **The ten-year data does not support that number.** Over ten years the Liluah patch sinks
+about 4 mm/yr faster than the median; most of the one-year signal was seasonal or short-term motion and noise.
 
 ## Notes from the work so far
 
@@ -44,12 +79,21 @@ building by joining it to the 340,581 buildings of [Mohanagar](https://github.co
   small-scale turbulence, which no global model resolves; ten years of dates is the defence against it.
 * Raw-SLC phase linking (JPL's Dolphin) was considered. ASF serves single bursts only to password logins, not
   tokens, so phase 1 uses HyP3 interferograms.
+* Nine ascending jobs from October–November 2022 failed at HyP3 (a timeout in NASA's catalogue service) and
+  were resubmitted; all succeeded.
+* HyP3 wrote no perpendicular baseline for one descending pair (20220828_20221003). That pair is left out
+  (`config/dsc048.cfg`), and `abanamon/fix_bperp.py` fills its missing value from the rest of the network
+  (fit within 8 mm), because MintPy builds per-date baselines from every pair.
+* North-south motion cannot be measured: both orbits fly close to north-south. `decompose.py` ignores it.
+* The uncertainty MintPy reports for a velocity (about 0.2 mm/yr here) assumes independent errors from date to
+  date and is too optimistic. Differences under about 2 mm/yr between nearby places should not be read as real.
 
 ## What it will not claim
 
 Abanamon reports measured motion with its uncertainty, in millimetres per year. It will not say a building
 is safe or unsafe. Radar measures points that reflect strongly (roofs, walls, bare ground), not every
-building, and one year of data is short for slow motion. Every number will come with the script that made it.
+building. Rates are relative to the city median, not absolute; tying them to a GNSS station is future work.
+Every number comes with the script that made it.
 
 ## Run
 
@@ -61,7 +105,11 @@ python abanamon/pairs.py            # optional: refreshes data/pairs.json
 python abanamon/submit.py           # dry run: the plan, credits, pairs already submitted
 python abanamon/submit.py --submit
 python abanamon/download.py         # waits, downloads, crops, prepares for MintPy
-cd work/asc012 && smallbaselineApp.py ../../config/asc012.cfg
+cd work/asc012 && smallbaselineApp.py ../../config/asc012.cfg && cd ../..
+cd work/dsc048 && smallbaselineApp.py ../../config/dsc048.cfg --dostep load_data && cd ../..
+python abanamon/fix_bperp.py work/dsc048/inputs/ifgramStack.h5
+cd work/dsc048 && smallbaselineApp.py ../../config/dsc048.cfg --start modify_network && cd ../..
+python abanamon/decompose.py        # vertical and east-west, into results/
 ```
 
 ## Data
