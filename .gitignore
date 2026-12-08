@@ -1,5 +1,8 @@
 products/
+products_clip/
+work/
 *.zip
 __pycache__/
 .venv/
 venv/
+tmp*/
