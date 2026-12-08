@@ -1,0 +1,117 @@
+[
+ {
+  "path": 12,
+  "dir": "ASCENDING",
+  "burst": "012_023758_IW2",
+  "swath": "IW2",
+  "n": 31,
+  "first": "2025-12-07",
+  "last": "2026-11-27",
+  "platforms": {
+   "SENTINEL-1D": 26,
+   "SENTINEL-1A": 36
+  }
+ },
+ {
+  "path": 12,
+  "dir": "ASCENDING",
+  "burst": "012_023757_IW2",
+  "swath": "IW2",
+  "n": 31,
+  "first": "2025-12-07",
+  "last": "2026-11-27",
+  "platforms": {
+   "SENTINEL-1D": 26,
+   "SENTINEL-1A": 36
+  }
+ },
+ {
+  "path": 12,
+  "dir": "ASCENDING",
+  "burst": "012_023756_IW2",
+  "swath": "IW2",
+  "n": 31,
+  "first": "2025-12-07",
+  "last": "2026-11-27",
+  "platforms": {
+   "SENTINEL-1D": 26,
+   "SENTINEL-1A": 36
+  }
+ },
+ {
+  "path": 150,
+  "dir": "DESCENDING",
+  "burst": "150_320985_IW3",
+  "swath": "IW3",
+  "n": 30,
+  "first": "2025-12-04",
+  "last": "2026-12-06",
+  "platforms": {
+   "SENTINEL-1D": 28,
+   "SENTINEL-1A": 32
+  }
+ },
+ {
+  "path": 150,
+  "dir": "DESCENDING",
+  "burst": "150_320984_IW3",
+  "swath": "IW3",
+  "n": 30,
+  "first": "2025-12-04",
+  "last": "2026-12-06",
+  "platforms": {
+   "SENTINEL-1D": 28,
+   "SENTINEL-1A": 32
+  }
+ },
+ {
+  "path": 48,
+  "dir": "DESCENDING",
+  "burst": "048_101895_IW1",
+  "swath": "IW1",
+  "n": 26,
+  "first": "2025-12-10",
+  "last": "2026-11-30",
+  "platforms": {
+   "SENTINEL-1D": 18,
+   "SENTINEL-1A": 34
+  }
+ },
+ {
+  "path": 48,
+  "dir": "DESCENDING",
+  "burst": "048_101894_IW1",
+  "swath": "IW1",
+  "n": 26,
+  "first": "2025-12-10",
+  "last": "2026-11-30",
+  "platforms": {
+   "SENTINEL-1D": 18,
+   "SENTINEL-1A": 34
+  }
+ },
+ {
+  "path": 50,
+  "dir": "DESCENDING",
+  "burst": "150_320985_IW3",
+  "swath": "IW3",
+  "n": 1,
+  "first": "2026-03-10",
+  "last": "2026-03-10",
+  "platforms": {
+   "SENTINEL-1A": 2
+  }
+ },
+ {
+  "path": 50,
+  "dir": "DESCENDING",
+  "burst": "150_320984_IW3",
+  "swath": "IW3",
+  "n": 1,
+  "first": "2026-03-10",
+  "last": "2026-03-10",
+  "platforms": {
+   "SENTINEL-1A": 2
+  }
+ }
+]
